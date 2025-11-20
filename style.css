@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+  --primary-color: #7b62ff;
+  --primary-dark: #5a45e3;
+  --danger-color: #ff4f4f;
+  --success-color: #36d399;
+  --bg-color: #f6f7fb;
+  --card-color: rgba(255, 255, 255, 0.7);
+  --font-family: 'Poppins', sans-serif;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #c9e8ff, #f5e4ff);
+  font-family: var(--font-family);
+  min-height: 100vh;
+  transition: .4s ease;
+}
+
+/* ===================== DARK MODE ===================== */
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+body.dark .form,
+body.dark .sub-container,
+body.dark .doctor-box {
+  background: rgba(255,255,255,0.08);
+  color: white;
+  border-color: #ffffff;
+}
+
+/* ===================== PAGE SPACING ===================== */
+.container {
+  width: 90%;
+  max-width: 520px;
+  margin: auto;
+  padding-top: 20px;
+  text-align: center;
+}
+
+/* ===================== TEXT ===================== */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.paragraph {
+  font-size: 14px;
+  margin-bottom: 18px;
+  line-height: 22px;
+  color: #333;
+}
+
+body.dark .paragraph {
+  color: #eee;
+}
+
+/* ===================== HERO IMAGE ===================== */
+.hero-image img {
+  width: 100%;
+  max-width: 160px;
+  margin: 5px auto 15px;
+  display: block;
+  filter: drop-shadow(0 6px 15px rgba(0,0,0,.12));
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===================== FORM ===================== */
+.form {
+  background: var(--card-color);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: .3s ease;
+}
+
+.form-label {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.input-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.form-input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 15px;
+}
+
+.form-input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+.error-message {
+  font-size: 12px;
+  color: var(--danger-color);
+}
+
+/* ===================== BUTTON ===================== */
+.btn {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-color);
+  font-weight: 600;
+  color: white;
+  cursor: pointer;
+  letter-spacing: .4px;
+  box-shadow: 0 5px 15px rgba(123,98,255,.35);
+  transition: .25s ease-in-out;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+}
+
+/* ===================== LOADING ===================== */
+.hidden { display: none; }
+
+.loading {
+  text-align: center;
+  margin-top: 70px;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid transparent;
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===================== RESULT ===================== */
+.sub-container {
+  background: var(--card-color);
+  padding: 22px;
+  border-radius: 18px;
+  margin: 20px 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  animation: fade .7s ease;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(.98) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.result-bmi {
+  font-size: 44px;
+  font-weight: 700;
+  margin-top: 5px;
+  color: var(--primary-dark);
+}
+
+body.dark .result-bmi {
+  color: #cbbbff;
+}
+
+/* ===================== DOCTOR BOX ===================== */
+.doctor-box {
+  background: rgba(255,255,255,0.85);
+  padding: 20px;
+  border-radius: 15px;
+  border-left: 5px solid var(--primary-color);
+  box-shadow: 0 6px 15px rgba(0,0,0,.08);
+  margin-bottom: 22px;
+}
+
+.doctor-img {
+  width: 120px;
+  filter: drop-shadow(0px 8px 15px rgba(0,0,0,.15));
+  margin-bottom: 10px;
+}
+
+.doctor-note {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* ===================== THEME TOGGLE ===================== */
+.toggle-container {
+  width: fit-content;
+  margin: 10px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.switch {
+  position: relative;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input { display: none; }
+
+.slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  background: #b9b9b9;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.slider:before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: white;
+  position: absolute;
+  border-radius: 50%;
+  left: 3px;
+  bottom: 3px;
+  transition: .3s;
+}
+
+input:checked + .slider {
+  background: var(--primary-color);
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 450px) {
+  .title { font-size: 24px; }
+  .hero-image img { max-width: 140px; }
+}
